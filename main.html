@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ensiklopedia Furina | Wiki Karakter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c1a1d;
+      --bg-2: #10262b;
+      --ink: #eef7f8;
+      --muted: #b9cdd1;
+      --accent: #6de0e8;
+      --accent-2: #f6c560;
+      --card: rgba(10, 25, 29, 0.72);
+      --stroke: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(109, 224, 232, 0.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(246, 197, 96, 0.22), transparent 55%),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      position: relative;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 24px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      align-items: center;
+      padding: 28px 0 36px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      padding: 26px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      animation: floatIn 800ms ease forwards;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 10px;
+    }
+
+    .hero-card p {
+      font-family: "Merriweather", serif;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13px;
+    }
+
+    .portrait {
+      position: relative;
+      min-height: 320px;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top, rgba(109, 224, 232, 0.2), transparent 60%),
+        linear-gradient(160deg, rgba(15, 33, 37, 0.9), rgba(15, 33, 37, 0.4));
+      border: 1px solid var(--stroke);
+      animation: fadeIn 900ms ease forwards;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.05);
+      opacity: 0.9;
+    }
+
+    .portrait .tag {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(12, 26, 29, 0.7);
+      border: 1px solid var(--stroke);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .section {
+      margin-top: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+    }
+
+    .stat-row:last-child { border-bottom: none; }
+
+    .story {
+      font-family: "Merriweather", serif;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .ability {
+      display: grid;
+      gap: 8px;
+    }
+
+    .ability h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .ability p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
+        radial-gradient(circle at top, rgba(109, 224, 232, 0.2), transparent 70%);
+      display: grid;
+      grid-template-rows: 140px auto;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item figcaption {
+      padding: 10px 12px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .gallery-placeholder {
+      height: 140px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
+        radial-gradient(circle at top, rgba(109, 224, 232, 0.2), transparent 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(238, 247, 248, 0.6);
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--stroke);
+      padding-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .links a {
+      color: var(--ink);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 720px) {
+      .nav { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="logo">Wiki Waifu</div>
+      <div class="nav-links">
+        <a href="#profil">Profil</a>
+        <a href="#cerita">Cerita</a>
+        <a href="#kemampuan">Kemampuan</a>
+        <a href="#galeri">Galeri</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Furina de Fontaine</h1>
+        <p>
+          Furina dikenal sebagai Archon Hydro yang memikat publik dengan gaya teatrikal dan
+aura panggung yang sulit dilupakan. Di balik sorotan, ia memikul peran penting dalam
+menjaga keseimbangan Fontaine. Kisahnya penuh intrik politik, drama, dan keputusan
+berat yang membentuk reputasinya sebagai ikon keadilan.
+        </p>
+        <div class="chips">
+          <div class="chip">Asal: Fontaine</div>
+          <div class="chip">Elemen: Hydro</div>
+          <div class="chip">Senjata: Sword</div>
+          <div class="chip">Peran: Support / Sub DPS</div>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <img src="furina.jpg" alt="Ilustrasi bergaya fantasi" />
+        <div class="tag">"Masquerade of The Guilty"</div>
+      </div>
+    </section>
+
+    <section id="profil" class="section">
+      <h2>Profil</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="stat-row"><span>Nama</span><strong>Furina de Fontaine</strong></div>
+          <div class="stat-row"><span>Julukan</span><strong>Archon Palsu</strong></div>
+          <div class="stat-row"><span>Elemental</span><strong>Hydro</strong></div>
+          <div class="stat-row"><span>Senjata</span><strong>Pedang</strong></div>
+          <div class="stat-row"><span>Ulang Tahun</span><strong>13 Oktober</strong></div>
+        </div>
+        <div class="card">
+          <div class="stat-row"><span>Kepribadian</span><strong>Karismatik, Dramatis</strong></div>
+          <div class="stat-row"><span>Tempat</span><strong>Opera Epiclese</strong></div>
+          <div class="stat-row"><span>Hobi</span><strong>Teater &amp; Orasi</strong></div>
+          <div class="stat-row"><span>Signature</span><strong>Splendor of Tranguil Waters</strong></div>
+          <div class="stat-row"><span>Catatan</span><strong>Simbol keadilan Fontaine</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cerita" class="section">
+      <h2>Cerita</h2>
+      <div class="card story">
+        Salah satu negara dari ke-7 negara di Teyvat, yaitu Fontaine, alias yang dikenal sebagai negara yang berpusat pada keadilan. Negara yang Ini adalah bangsa yang menyembah Focalors, Hydro Archon dan Dewa Keadilan. Sungguh, bangsa mereka sangat beruntung karena Archon (penguasa bangsa) tetap menampakkan dirinya didepan para Publik. Seorang perempuan yang bernama Furina, yang mengambil posisi tersebut. Rambutnya yang berwarna putih keabu-abuan terbagi menjadi bob pendek sebatas leher dan ekor kembar sebatas pinggang dengan garis-garis biru bercahaya, menyerupai ubur-ubur. Pakaiannya menampilkan setelan biru tua dengan aksesori batu potong biru, selempang dengan permata biru, dan topi unik yang dihiasi lambangnya. Dia menjabat sebagai penguasa Fontaine (negara yang berpusat pada cita-cita Keadilan) dan telah mengabdi dalam peran ini selama sekitar lima ratus tahun. Dia berkerja dengan sesorang, the ludex of Fontaine, Neuvillette. Mereka sering berkerja sama untuk menguasai Fontaine. Meskipun sangat terlibat dalam pekerjaan dalam negeri, dia dipandang oleh rakyatnya bukan sebagai dewa dan lebih sebagai selebriti. Dia sering tampil di gedung opera Fontaine, dan memiliki kepribadian yang flamboyan.
+Beberapa orang menuduh Furina tidak melakukan apa pun untuk mencegah "krisis ramalan" yang menyebabkan Furina keluar dari gedung opera. Paimon dan Traveler menyimpulkan bahwa Furina pasti berada di Poisson, diliputi kesedihan yang luar biasa dan berkat kemampuan deduksinya, mereka berdua menemukan Furina sedang menangis di Poisson. Beberapa perusuh tiba untuk mengejar Furina dan Traveler dan Paimon memberi isyarat kepada Furina untuk bersembunyi di dalam sebuah rumah disaat dia berbicara dengan Traveler disebuah rumah. Waktu hampir habis dan Traveler memohon kepada Furina untuk mengatakan yang sebenarnya tentang ramalan tersebut dan memberikan pengetahuan yang dimilikinya mengenai potensi kehancuran Fontaine. Fasadnya mulai retak dan dia mengakui bahwa dia telah menyelidiki ramalan itu selama ratusan tahun tetapi tidak berhasil. Dia dengan takut menyatakan bahwa "Kita tidak bisa membuat musuh dari yang ilahi. Apa pun yang kita lakukan, kehendak Prinsip-prinsip Surgawi akan berjalan dengan sendirinya dan ramalan itu akan digenapi." Meskipun sudah menjadi tugas Furina untuk menanggung beban berat sebagai Hydro Archon, Traveler bersikeras untuk menjadi "saksi" untuk membantu meringankan.
+      </div>
+    </section>
+
+    <section id="kemampuan" class="section">
+      <h2>Kemampuan</h2>
+      <div class="grid-2">
+        <div class="card ability">
+          <h3>Serangan Normal: Soloist's Invocation</h3>
+          <p>Serangan bertempo cepat yang memadukan gerak elegan dengan cipratan Hydro.</p>
+        </div>
+        <div class="card ability">
+          <h3>Elemental Skill: Salon Solitaire</h3>
+          <p>Memanggil anggota salon untuk menyerang musuh dan mendukung tim.</p>
+        </div>
+        <div class="card ability">
+          <h3>Elemental Burst: Let the People Rejoice</h3>
+          <p>Memberi buff besar berbasis HP dan meningkatkan output tim dalam durasi tertentu.</p>
+        </div>
+        <div class="card ability">
+          <h3>Talent Pasif: Center of Attention</h3>
+          <p>Memberikan peningkatan utilitas saat bermain bersama rekan setim.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri" class="section">
+      <h2>Galeri</h2>
+      <div class="gallery">
+        <figure class="gallery-item">
+          <img src="build.jpg" alt="Screenshot build Furina" />
+          <figcaption>Recomended Build</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="fanart.jpg" alt="Fanart favorit Furina" />
+          <figcaption>Fanart</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="ultimate.jpg" alt="Pose ult Furina" />
+          <figcaption>Pose Ultimate</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="signature.jpg" alt="Tampilan senjata Furina" />
+          <figcaption>Signature: Splendor of Tranguil Waters</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Wiki pribadi untuk karakter game favorit saya.</div>
+      <div class="links">
+        <a href="https://wa.me/6285601117459" target="_blank" rel="noreferrer">Whatsapp Saya</a>
+        <a href="https://www.instagram.com/nafis_sulthan_/" target="_blank" rel="noreferrer">Instagram Saya</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
